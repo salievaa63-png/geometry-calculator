@@ -1,0 +1,27 @@
+def compute_prefix(lst):
+    n = len(lst)
+    prefix = [0] * n
+    if n > 0:
+        prefix[0] = lst[0]
+        for i in range(1, n):
+            prefix[i] = prefix[i - 1] + lst[i]
+    return prefix
+
+# Пример использования
+lst = [1, 2, 3, 4]
+
+prefix = compute_prefix(lst)
+print(prefix)  # Вывод: [1, 3, 6, 10]
+def naive_sums(lst):
+    n = len(lst)
+    sums = [0] * n
+    for i in range(n):
+        sums[i] = sum(lst[:i + 1])  # Сумма от начала до i
+    return sums
+
+# Пример использования
+naive = naive_sums(lst)
+print(naive)  # Вывод: [1, 3, 6, 10]
+
+Определение n
+В данном контексте n — это длина списка lst, то есть количество его элементов (n = len(lst)).
